@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preview: Market Monitor + Dispatch</title>
+<style>
+  body { margin: 0; padding: 24px; background: #020617; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .note { font: 13px/1.5 -apple-system, Segoe UI, Roboto, sans-serif; color: #94a3b8; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="note">Preview page (not linked from the website). Option A: TradingView live data in a terminal-style frame, shown above the daily dispatch.</div>
+  <div id="rr-market"></div>
+  <div id="asean-dispatch"></div>
+</div>
+<script>
+  // Load the market block and the dispatch exactly as the Squarespace code blocks would.
+  function load(url, id) {
+    return fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var host = document.getElementById(id);
+        host.innerHTML = html;
+        // re-run scripts inside injected HTML
+        host.querySelectorAll('script').forEach(function (old) {
+          var s = document.createElement('script');
+          for (var i = 0; i < old.attributes.length; i++) s.setAttribute(old.attributes[i].name, old.attributes[i].value);
+          s.textContent = old.textContent;
+          old.replaceWith(s);
+        });
+      });
+  }
+  load('market-embed.html', 'rr-market').then(function () { return load('dispatch.html', 'asean-dispatch'); });
+</script>
+</body>
+</html>

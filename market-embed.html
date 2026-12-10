@@ -1,0 +1,126 @@
+<!-- ASEAN Market Monitor (terminal style) - data: TradingView widgets -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://www.tradingview-widget.com/w/en/tv-ticker-tape.js"></script>
+
+<style>
+  .rr-mkt {
+    --rr-bg: #0b1120;
+    --rr-panel: #0f1a2e;
+    --rr-bar: #12304a;
+    --rr-line: #1e293b;
+    --rr-amber: #f5a524;
+    --rr-text: #cbd5e1;
+    --rr-white: #f8fafc;
+    --rr-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    /* TradingView widget tokens */
+    --tv-widget-background-color: transparent;
+    --tv-widget-font-family: var(--rr-mono);
+    --tv-widget-text-color: #cbd5e1;
+    --tv-widget-price-text-color: #ffffff;
+    --tv-widget-accent-color: #f5a524;
+    --tv-widget-positive-color: #22c55e;
+    --tv-widget-negative-color: #f87171;
+    --tv-widget-scales-font-color: #64748b;
+    --tv-widget-popup-background-color: #0f1a2e;
+    --tv-widget-tooltip-background-color: #12304a;
+    --tv-widget-tooltip-text-color: #f8fafc;
+    color-scheme: dark;
+    background: var(--rr-bg);
+    border: 1px solid var(--rr-line);
+    border-left: 4px solid #0284c7;
+    border-radius: 8px;
+    font-family: var(--rr-mono);
+    color: var(--rr-text);
+    margin: 15px 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  .rr-mkt * { box-sizing: border-box; }
+  .rr-mkt-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+    padding: 12px 18px; border-bottom: 1px solid var(--rr-line);
+    font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .rr-lbl { color: var(--rr-amber); font-weight: 700; }
+  .rr-box { border: 1px solid #334155; background: #111c30; color: var(--rr-white); padding: 2px 8px; }
+  .rr-live { display: inline-flex; align-items: center; gap: 6px; color: #22c55e; font-weight: 700; }
+  .rr-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: rr-pulse 1.6s infinite; }
+  @keyframes rr-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  .rr-src { margin-left: auto; border: 1px solid var(--rr-amber); color: var(--rr-amber); padding: 2px 8px; }
+  .rr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rr-sec { border-right: 1px solid var(--rr-line); min-width: 0; }
+  .rr-sec:last-child { border-right: 0; }
+  .rr-bar {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    background: var(--rr-bar); color: var(--rr-white);
+    padding: 8px 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .rr-bar small { color: var(--rr-amber); font-size: 11px; font-weight: 600; }
+  .rr-body { padding: 6px 4px 8px; }
+  .rr-body tv-ticker-tape { display: block; width: 100%; }
+  .rr-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+    padding: 9px 18px; border-top: 1px solid var(--rr-line);
+    font-size: 11px; color: #64748b; letter-spacing: 0.04em;
+  }
+  .rr-foot a { color: #38bdf8; text-decoration: none; }
+  @media (max-width: 860px) {
+    .rr-grid { grid-template-columns: 1fr; }
+    .rr-sec { border-right: 0; border-bottom: 1px solid var(--rr-line); }
+    .rr-sec:last-child { border-bottom: 0; }
+    .rr-src { margin-left: 0; }
+  }
+</style>
+
+<div class="rr-mkt">
+  <div class="rr-mkt-meta">
+    <span><span class="rr-lbl">Market:</span> <span class="rr-box">IDR / ASEAN</span></span>
+    <span><span class="rr-lbl">Time:</span> <span class="rr-box" id="rr-clock">--:--:-- WIB</span></span>
+    <span class="rr-live"><span class="rr-dot"></span>Live</span>
+    <span class="rr-src">Source: TradingView</span>
+  </div>
+
+  <div class="rr-grid">
+    <section class="rr-sec">
+      <div class="rr-bar">[1] Currency &middot; IDR <small>Spot</small></div>
+      <div class="rr-body">
+        <tv-ticker-tape theme="dark" transparent direction="vertical" item-size="compact"
+          symbols="FX_IDC:USDIDR,FX_IDC:SGDIDR,FX_IDC:EURIDR,FX_IDC:CNYIDR,FX_IDC:JPYIDR,FX_IDC:MYRIDR"></tv-ticker-tape>
+      </div>
+    </section>
+    <section class="rr-sec">
+      <div class="rr-bar">[2] Stock Markets <small>Indices</small></div>
+      <div class="rr-body">
+        <tv-ticker-tape theme="dark" transparent direction="vertical" item-size="compact"
+          symbols="IDX:COMPOSITE,HSI:HSI,SET:SET,TVC:NI225,SP:SPX"></tv-ticker-tape>
+      </div>
+    </section>
+    <section class="rr-sec">
+      <div class="rr-bar">[3] Commodities <small>USD</small></div>
+      <div class="rr-body">
+        <tv-ticker-tape theme="dark" transparent direction="vertical" item-size="compact"
+          symbols="TVC:UKOIL,TVC:GOLD,TVC:SILVER,COMEX:HG1!"></tv-ticker-tape>
+      </div>
+    </section>
+  </div>
+
+  <div class="rr-foot">
+    <span>Market data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a>. Prices may be delayed. For information only, not investment advice.</span>
+    <span>rezareynaldi.com</span>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var el = document.getElementById('rr-clock');
+    if (!el) return;
+    function tick() {
+      try {
+        var t = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(new Date());
+        el.textContent = t + ' WIB';
+      } catch (e) {}
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+</script>
